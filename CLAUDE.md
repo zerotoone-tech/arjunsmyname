@@ -1,0 +1,54 @@
+# Arjun Sundararajan – comedy site
+
+Personal comedy profile page for Arjun Sundararajan (@arjunsmyname), hosted on GitHub Pages.
+Plain static site: no framework, no build step. Push to `main` and GitHub Pages serves it.
+
+## Structure
+- `index.html` – page layout and fixed copy (hero, stats, about, booking).
+- `css/styles.css` – all styles. Colors and fonts are CSS variables at the top.
+- `js/main.js` – renders the data-driven sections. Don't put content here.
+- `data/shows.json` – upcoming shows. Past dates hide automatically.
+- `data/love.json` – the wall of love (compliments, comments, show feedback).
+- `data/videos.json` – favorite reels/videos.
+- `assets/` – images. Reel thumbnails go in `assets/thumbs/`.
+- `scripts/add-love.mjs` – CLI to append a wall-of-love entry.
+
+## Look
+Dark stage (#0E0D0C), marquee amber accent (#F2B33D), Bricolage Grotesque headings, Inter body.
+Keep it that way unless Arjun asks. Mobile-first, accessible (real buttons/links, 4.5:1 contrast, alt text).
+
+## Common tasks
+
+### Add to the wall of love
+When Arjun pastes a comment, compliment, screenshot text or show feedback, append it to `data/love.json`:
+```json
+{
+  "quote": "Exact words, lightly cleaned up for typos only",
+  "name": "First name or full name if given",
+  "handle": "@handle if from social",
+  "source": "instagram | youtube | facebook | show | email | whatsapp | other",
+  "url": "link to the original comment/post if available",
+  "date": "YYYY-MM-DD",
+  "featured": false
+}
+```
+Or run: `node scripts/add-love.mjs --quote "..." --name "..." --handle "@..." --source instagram`.
+Rules: only add real comments Arjun provides, never invent or embellish quotes. Keep the person's words.
+If a name/handle isn't given, leave it empty (renders as "Anonymous"). Set `featured: true` only when asked.
+
+### Add a video
+Append to `data/videos.json`: `{ "title": "...", "url": "https://www.instagram.com/reel/...", "thumbnail": "assets/thumbs/<name>.jpg" }`.
+Thumbnail is optional; save it as a 9:16 JPG under ~200 KB.
+
+### Add or update a show
+Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past shows; `dateLabel` is what's shown.
+
+## Check before committing
+- Validate JSON: `node -e "for (const f of ['shows','love','videos']) JSON.parse(require('fs').readFileSync('data/'+f+'.json'))"`
+- Preview locally: `python3 -m http.server 8000` then open http://localhost:8000 (fetch needs a server; opening the file directly won't load data).
+
+## Backlog (next versions)
+- Booking email: replace `YOUR_EMAIL@example.com` in `index.html`.
+- Optional: embed reels inline instead of linking out.
+- Optional: custom domain (add a `CNAME` file and set DNS).
+- Optional: a "submit a compliment" form (e.g. Google Form link) that Arjun reviews before adding.

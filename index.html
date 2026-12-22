@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arjun Sundararajan – Stand-up Comedy</title>
+  <meta name="description" content="Arjun Sundararajan is a Seattle-area stand-up comedian performing in Tamil and Tanglish. Shows, videos, and what people are saying.">
+  <meta property="og:title" content="Arjun Sundararajan – Stand-up Comedy">
+  <meta property="og:description" content="Tamil and Tanglish stand-up from Seattle. Shows, videos and the wall of love.">
+  <meta property="og:image" content="assets/stage.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="container nav">
+    <a href="#top" class="brand">ARJUN SUNDARARAJAN</a>
+    <nav aria-label="Main">
+      <a href="#shows">Shows</a>
+      <a href="#love">Wall of love</a>
+      <a href="#videos">Videos</a>
+      <a href="#about">About</a>
+      <a href="#book">Book me</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="container hero">
+      <img src="assets/stage.png" alt="Arjun performing stand-up on stage" class="hero-img" width="1013" height="487">
+      <div class="hero-row">
+        <div>
+          <p class="eyebrow">Stand-up comedian · Seattle</p>
+          <h1>Arjun Sundararajan</h1>
+          <p class="lede">Tamil and Tanglish stand-up from a startup founder turned comic. Co-founder of Crisis Comedy Club.</p>
+        </div>
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://tickets.crisiscomedy.com">Get show tickets</a>
+          <a class="btn btn-ghost" href="https://instagram.com/arjunsmyname">Watch on Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Highlights">
+      <div class="container stats-grid">
+        <div><strong>68K</strong><span>Instagram followers</span></div>
+        <div><strong>9M+</strong><span>Reel views</span></div>
+        <div><strong>20K</strong><span>Facebook followers</span></div>
+        <div><strong>5 cities</strong><span>Seattle, Austin, Dallas, Atlanta, Raleigh</span></div>
+      </div>
+    </section>
+
+    <section id="shows" class="container section">
+      <p class="eyebrow">Upcoming shows</p>
+      <div id="shows-list" class="shows"></div>
+    </section>
+
+    <section id="love" class="container section">
+      <p class="eyebrow">Wall of love</p>
+      <div class="section-head">
+        <h2>What people are saying</h2>
+        <div id="love-filters" class="filters" role="group" aria-label="Filter the wall of love"></div>
+      </div>
+      <div id="love-wall" class="wall" aria-live="polite"></div>
+    </section>
+
+    <section id="videos" class="container section">
+      <p class="eyebrow">Videos</p>
+      <h2>Watch a few favorites</h2>
+      <div id="videos-list" class="videos"></div>
+    </section>
+
+    <section id="about" class="container section about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2>Founder by day, comic by night</h2>
+      </div>
+      <div class="about-copy">
+        <p>Arjun Sundararajan is a Seattle-area stand-up comedian who performs in Tamil and Tanglish. Before the mic, he built startups, including a venture-backed voice AI company in San Francisco.</p>
+        <p>He co-founded Crisis Comedy Club in Seattle with Ganesan Mani, posts new reels every week to a community of 68K on Instagram, and performs in lineup shows across the US, from Austin and Dallas to Atlanta and Raleigh.</p>
+      </div>
+    </section>
+
+    <section id="book" class="container section">
+      <div class="book">
+        <div>
+          <h2>Bring the show to your city</h2>
+          <p>60–90 minute headline or duo shows for organizers, community groups and private events.</p>
+        </div>
+        <div class="buttons">
+          <a class="btn btn-dark" href="mailto:YOUR_EMAIL@example.com">Email to book</a>
+          <a class="btn btn-outline-dark" href="https://instagram.com/arjunsmyname">DM on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>© <span id="year"></span> Arjun Sundararajan · Crisis Comedy</span>
+      <div>
+        <a href="https://instagram.com/arjunsmyname">Instagram</a>
+        <a href="https://crisiscomedy.lol">crisiscomedy.lol</a>
+        <a href="https://tickets.crisiscomedy.com">Tickets</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
