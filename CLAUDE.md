@@ -1,6 +1,6 @@
 # Arjun Sundararajan – comedy site
 
-Personal comedy profile page for Arjun Sundararajan (@arjunsmyname), hosted on GitHub Pages.
+Personal comedy profile page for Arjun Sundararajan (@arjunsmyname), hosted on GitHub Pages at arjunsmyname.com (see `CNAME`).
 Plain static site: no framework, no build step. Push to `main` and GitHub Pages serves it.
 
 ## Structure
@@ -10,12 +10,23 @@ Plain static site: no framework, no build step. Push to `main` and GitHub Pages 
 - `data/shows.json` – upcoming shows. Past dates hide automatically.
 - `data/love.json` – the wall of love (compliments, comments, show feedback).
 - `data/videos.json` – favorite reels/videos.
-- `assets/` – images. Reel thumbnails go in `assets/thumbs/`.
+- `assets/` – images. `hero.jpg` (2400px) and `hero-1200.jpg` (phones, link previews). Reel thumbnails go in `assets/thumbs/`.
 - `scripts/add-love.mjs` – CLI to append a wall-of-love entry.
 
 ## Look
 Dark stage (#0E0D0C), marquee amber accent (#F2B33D), Bricolage Grotesque headings, Inter body.
+Section headers are plain English with a short italic narration line under each.
 Keep it that way unless Arjun asks. Mobile-first, accessible (real buttons/links, 4.5:1 contrast, alt text).
+
+## Voice
+Mostly English, first person, self-deprecating: Arjun talking directly to the visitor.
+Tanglish only for the hero greeting and the Wall of love line unless Arjun asks for more.
+Jokes may exaggerate about Arjun, never invent facts or quotes about others.
+
+## Hero
+Text lives in the dark space on the left of the photo and must never overlap Arjun (check 1100, 1440 and 1920px).
+Below 900px the photo stacks on top with the text below it, and the nav sits above the photo.
+Keep the photo credit (PC @vish_clicked, linked to Instagram) on any hero image change.
 
 ## Common tasks
 
@@ -50,5 +61,4 @@ Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past 
 ## Backlog (next versions)
 - Booking email: replace `YOUR_EMAIL@example.com` in `index.html`.
 - Optional: embed reels inline instead of linking out.
-- Optional: custom domain (add a `CNAME` file and set DNS).
 - Optional: a "submit a compliment" form (e.g. Google Form link) that Arjun reviews before adding.

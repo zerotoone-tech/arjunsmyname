@@ -48,13 +48,14 @@ function safeUrl(url) {
 /* ---------- Shows ---------- */
 function renderShows(shows) {
   const list = document.getElementById('shows-list');
-  const today = new Date().toISOString().slice(0, 10);
+  // Local date, not UTC, so a show doesn't vanish on the afternoon of show day.
+  const today = new Date().toLocaleDateString('en-CA');
   const upcoming = shows
     .filter((s) => !s.date || s.date >= today)
     .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 
   if (!upcoming.length) {
-    list.append(el('p', { class: 'when', text: 'New shows coming soon. Follow @arjunsmyname for dates.' }));
+    list.append(emptyState('shows-empty'));
     return;
   }
   for (const show of upcoming) {
@@ -89,13 +90,9 @@ function loveCard(item) {
   );
 }
 
-function placeholderCards() {
-  return [1, 2, 3].map(() =>
-    el('figure', { class: 'love placeholder' },
-      el('blockquote', { text: 'Your first compliment goes here. Add it to data/love.json.' }),
-      el('figcaption', {}, el('span', { text: '— Name or @handle' }))
-    )
-  );
+// Empty-state copy lives in <template> tags in index.html.
+function emptyState(id) {
+  return document.getElementById(id).content.cloneNode(true);
 }
 
 function renderFilters() {
@@ -123,7 +120,7 @@ function renderFilters() {
 function renderWall() {
   const wall = document.getElementById('love-wall');
   const items = loveItems.filter((i) => activeFilter === 'all' || (i.source || 'other') === activeFilter);
-  wall.replaceChildren(...(loveItems.length ? items.map(loveCard) : placeholderCards()));
+  wall.replaceChildren(...(loveItems.length ? items.map(loveCard) : [emptyState('love-empty')]));
 }
 
 /* ---------- Videos ---------- */
@@ -132,7 +129,7 @@ const PLAY_ICON = '<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" c
 function renderVideos(videos) {
   const list = document.getElementById('videos-list');
   if (!videos.length) {
-    list.append(el('p', { class: 'when', text: 'Add your favorite reels to data/videos.json.' }));
+    list.replaceWith(emptyState('videos-empty'));
     return;
   }
   for (const video of videos) {
