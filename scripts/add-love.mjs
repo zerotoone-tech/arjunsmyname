@@ -43,3 +43,5 @@ const love = JSON.parse(readFileSync(file, 'utf8'));
 love.push(entry);
 writeFileSync(file, JSON.stringify(love, null, 2) + '\n');
 console.log(`Added to the wall of love (${love.length} total):`, entry.quote);
+
+await import('./build.mjs'); // re-render index.html

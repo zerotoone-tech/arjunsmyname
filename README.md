@@ -13,9 +13,15 @@ Personal comedy profile page: shows, wall of love, videos and booking. A plain s
 - **Videos:** add to `data/videos.json`.
 - **Shows:** edit `data/shows.json`. Past shows hide automatically.
 
-You can edit these files right in GitHub's web editor; the site updates after you commit.
+Then rebuild the page and push:
+```
+node scripts/build.mjs
+```
+
+Editing `data/*.json` in GitHub's web editor isn't enough on its own: the site only changes after the build runs and the new `index.html` is pushed.
 
 ## Preview locally
+Double-click `index.html`, or run a local server:
 ```
 python3 -m http.server 8000
 ```

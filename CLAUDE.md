@@ -1,17 +1,19 @@
 # Arjun Sundararajan – comedy site
 
 Personal comedy profile page for Arjun Sundararajan (@arjunsmyname), hosted on GitHub Pages at arjunsmyname.com (see `CNAME`).
-Plain static site: no framework, no build step. Push to `main` and GitHub Pages serves it.
+Plain static site, no framework. `node scripts/build.mjs` renders `data/*.json` into `index.html`; commit the result.
+Push to `main` and GitHub Pages serves it. GitHub does not run the build, so always build before committing.
 
 ## Structure
-- `index.html` – page layout and fixed copy (hero, stats, about, booking).
+- `index.html` – page layout and fixed copy (hero, stats, about, booking). Never hand-edit between the `<!-- build:x -->` markers; the build overwrites it.
 - `css/styles.css` – all styles. Colors and fonts are CSS variables at the top.
-- `js/main.js` – renders the data-driven sections. Don't put content here.
+- `js/main.js` – hides past shows, filter chips, footer year. Don't put content here.
 - `data/shows.json` – upcoming shows. Past dates hide automatically.
 - `data/love.json` – the wall of love (compliments, comments, show feedback).
 - `data/videos.json` – favorite reels/videos.
 - `assets/` – images. `hero.jpg` (2400px) and `hero-1200.jpg` (phones, link previews). Reel thumbnails go in `assets/thumbs/`.
-- `scripts/add-love.mjs` – CLI to append a wall-of-love entry.
+- `scripts/add-love.mjs` – CLI to append a wall-of-love entry (also rebuilds).
+- `scripts/build.mjs` – renders shows, wall of love and videos into `index.html`. No dependencies.
 
 ## Look
 Dark stage (#0E0D0C), marquee amber accent (#F2B33D), Bricolage Grotesque headings, Inter body.
@@ -57,8 +59,9 @@ Save a local copy, since Instagram image URLs expire. Thumbnail is optional (wit
 Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past shows; `dateLabel` is what's shown.
 
 ## Check before committing
+- Rebuild after any data change: `node scripts/build.mjs`
 - Validate JSON: `node -e "for (const f of ['shows','love','videos']) JSON.parse(require('fs').readFileSync('data/'+f+'.json'))"`
-- Preview locally: `python3 -m http.server 8000` then open http://localhost:8000 (fetch needs a server; opening the file directly won't load data).
+- Preview locally: `python3 -m http.server 8000` then open http://localhost:8000, or just open `index.html` in a browser.
 
 ## Backlog (next versions)
 - Optional: embed reels inline instead of linking out.
