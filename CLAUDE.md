@@ -45,11 +45,12 @@ When Arjun pastes a comment, compliment, screenshot text or show feedback, appen
 ```
 Or run: `node scripts/add-love.mjs --quote "..." --name "..." --handle "@..." --source instagram`.
 Rules: only add real comments Arjun provides, never invent or embellish quotes. Keep the person's words.
-If a name/handle isn't given, leave it empty (renders as "Anonymous"). Set `featured: true` only when asked.
+If a name/handle isn't given, leave it empty (no attribution is shown). For comments exported from Instagram,
+leave name, handle and url empty: Arjun wants the comment text only. Skip emoji-only comments. Set `featured: true` only when asked.
 
 ### Add a video
 Append to `data/videos.json`: `{ "title": "...", "url": "https://www.instagram.com/reel/...", "thumbnail": "assets/thumbs/<name>.jpg" }`.
-Thumbnail is optional; save it as a 9:16 JPG under ~200 KB.
+Thumbnail is optional (without one, the title fills the card); save it as a 9:16 JPG under ~200 KB.
 
 ### Add or update a show
 Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past shows; `dateLabel` is what's shown.
@@ -59,6 +60,5 @@ Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past 
 - Preview locally: `python3 -m http.server 8000` then open http://localhost:8000 (fetch needs a server; opening the file directly won't load data).
 
 ## Backlog (next versions)
-- Booking email: replace `YOUR_EMAIL@example.com` in `index.html`.
 - Optional: embed reels inline instead of linking out.
 - Optional: a "submit a compliment" form (e.g. Google Form link) that Arjun reviews before adding.

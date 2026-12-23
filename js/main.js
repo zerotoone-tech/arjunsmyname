@@ -39,6 +39,7 @@ async function loadJSON(path) {
 
 // Only http(s) links are rendered, so data entries can't inject scripts.
 function safeUrl(url) {
+  if (!url) return null; // '' would resolve to this page
   try {
     const parsed = new URL(url, location.href);
     return ['http:', 'https:', 'mailto:'].includes(parsed.protocol) ? parsed.href : null;
@@ -79,11 +80,11 @@ let activeFilter = 'all';
 
 function loveCard(item) {
   const link = safeUrl(item.url);
-  const who = item.name && item.handle ? `${item.name} (${item.handle})` : (item.name || item.handle || 'Anonymous');
+  const who = item.name && item.handle ? `${item.name} (${item.handle})` : (item.name || item.handle);
   return el('figure', { class: `love${item.featured ? ' featured' : ''}` },
     el('blockquote', { text: `“${item.quote}”` }),
     el('figcaption', {},
-      el('span', { text: `— ${who}` }),
+      who ? el('span', { text: `— ${who}` }) : null,
       el('span', { class: 'tag', text: SOURCE_LABELS[item.source] || SOURCE_LABELS.other }),
       link ? el('a', { href: link, target: '_blank', rel: 'noopener', text: 'See original' }) : null
     )
@@ -134,12 +135,14 @@ function renderVideos(videos) {
   }
   for (const video of videos) {
     const link = safeUrl(video.url);
-    const thumb = el('div', { class: 'thumb' });
+    const thumb = el('div', { class: `thumb${video.thumbnail ? '' : ' poster'}` });
+    const title = el('span', { text: video.title });
     if (video.thumbnail) thumb.append(el('img', { src: video.thumbnail, alt: '', loading: 'lazy' }));
+    else thumb.append(title);
     thumb.insertAdjacentHTML('beforeend', PLAY_ICON);
     const card = el(link ? 'a' : 'div', { class: 'video', href: link, target: link ? '_blank' : null, rel: link ? 'noopener' : null },
       thumb,
-      el('span', { text: video.title })
+      video.thumbnail ? title : null
     );
     list.append(card);
   }
