@@ -138,8 +138,10 @@ function renderVideos(videos) {
     const thumb = el('div', { class: `thumb${video.thumbnail ? '' : ' poster'}` });
     const title = el('span', { text: video.title });
     if (video.thumbnail) thumb.append(el('img', { src: video.thumbnail, alt: '', loading: 'lazy' }));
-    else thumb.append(title);
-    thumb.insertAdjacentHTML('beforeend', PLAY_ICON);
+    else {
+      thumb.append(title);
+      thumb.insertAdjacentHTML('beforeend', PLAY_ICON); // Instagram covers already have a play button
+    }
     const card = el(link ? 'a' : 'div', { class: 'video', href: link, target: link ? '_blank' : null, rel: link ? 'noopener' : null },
       thumb,
       video.thumbnail ? title : null

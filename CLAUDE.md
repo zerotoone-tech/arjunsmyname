@@ -50,7 +50,8 @@ leave name, handle and url empty: Arjun wants the comment text only. Skip emoji-
 
 ### Add a video
 Append to `data/videos.json`: `{ "title": "...", "url": "https://www.instagram.com/reel/...", "thumbnail": "assets/thumbs/<name>.jpg" }`.
-Thumbnail is optional (without one, the title fills the card); save it as a 9:16 JPG under ~200 KB.
+Use the reel's Instagram cover (the `og:image` on its public page); it already includes a play button, so the site adds none.
+Save a local copy, since Instagram image URLs expire. Thumbnail is optional (without one, the title fills the card); save it as a 9:16 JPG under ~200 KB.
 
 ### Add or update a show
 Edit `data/shows.json`. `date` (YYYY-MM-DD) is used for sorting and hiding past shows; `dateLabel` is what's shown.
