@@ -100,6 +100,38 @@ h2 { font-size: clamp(34px, 4.5vw, 48px); line-height: 1.05; }
 .show .with { margin: 12px 0 0; font-size: 18px; color: var(--soft); }
 .show .when { margin: 16px 0 0; color: var(--muted); }
 
+/* Coast to Coast map: pins are HTML over the SVG, so text and tap targets don't shrink with the map. */
+.map { position: relative; max-width: 960px; margin-inline: auto; }
+.map svg { display: block; width: 100%; height: auto; }
+.land { fill: var(--card); }
+.zones path { fill: var(--line); stroke: #5A554D; stroke-width: 1; stroke-dasharray: 4 4; }
+.coast { fill: none; stroke: #5A554D; stroke-width: 1.5; stroke-linejoin: round; }
+.zone-labels { fill: var(--muted); font-size: 18px; font-weight: 600; letter-spacing: .1em; text-anchor: middle; }
+.cities { list-style: none; margin: 0; padding: 0; }
+.city { position: absolute; width: 0; height: 0; }
+.city.open { z-index: 1; }
+.city button { position: absolute; left: -22px; top: -22px; display: flex; align-items: center; height: 44px; padding: 0; border: 0; background: none; color: var(--text); font: 600 16px var(--body); white-space: nowrap; cursor: pointer; }
+.dot { flex: none; width: 12px; height: 12px; margin: 16px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px 2px rgba(242, 179, 61, .6), 0 0 20px 6px rgba(242, 179, 61, .3); }
+.home .dot { width: 18px; height: 18px; margin: 13px; }
+.city-name { margin-left: -6px; padding-right: 8px; }
+.city-name small { margin-left: 4px; color: var(--accent); font-size: 12px; }
+.city button:hover .dot, .city.open .dot { background: var(--accent-hover); }
+.city-card { position: absolute; bottom: 18px; left: 0; transform: translateX(-50%); width: max-content; max-width: 220px; display: grid; gap: 4px; padding: 14px 18px; background: var(--bg); border: 1px solid var(--accent); border-radius: 12px; font-size: 14px; color: var(--soft); }
+.city-card strong { font-size: 16px; color: var(--text); }
+.card-right .city-card { left: -12px; transform: none; }
+.card-left .city-card { left: auto; right: -12px; transform: none; }
+.card-below .city-card { bottom: auto; top: 18px; }
+.map-caption { margin: 24px 0 0; text-align: center; color: var(--muted); }
+.map-stats { margin: 8px 0 0; text-align: center; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 3vw, 28px); color: var(--accent); }
+@media (max-width: 700px) {
+  /* Names move into the tap card; smaller targets keep nearby cities apart. */
+  .city-name { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .city button { left: -12px; top: -12px; width: 24px; height: 24px; }
+  .dot { width: 8px; height: 8px; margin: 8px; }
+  .home .dot { width: 12px; height: 12px; margin: 6px; }
+  .zone-labels { font-size: 32px; }
+}
+
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }

@@ -1,0 +1,8 @@
+[
+  { "city": "Seattle", "state": "WA", "lat": 47.6062, "lng": -122.3321, "timezone": "Pacific", "home": true },
+  { "city": "Boise", "state": "ID", "lat": 43.615, "lng": -116.2023, "timezone": "Mountain" },
+  { "city": "Austin", "state": "TX", "lat": 30.2672, "lng": -97.7431, "timezone": "Central" },
+  { "city": "Dallas", "state": "TX", "lat": 32.7767, "lng": -96.797, "timezone": "Central" },
+  { "city": "Atlanta", "state": "GA", "lat": 33.749, "lng": -84.388, "timezone": "Eastern" },
+  { "city": "Raleigh", "state": "NC", "lat": 35.7796, "lng": -78.6382, "timezone": "Eastern" }
+]

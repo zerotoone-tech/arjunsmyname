@@ -29,3 +29,23 @@ if (sources.size > 1) {
     wrap.append(chip);
   }
 }
+
+/* ---------- City map cards: hover, tap or keyboard focus; Escape closes ---------- */
+const cities = [...document.querySelectorAll('.city')];
+function openCity(current) {
+  for (const city of cities) {
+    const open = city === current;
+    city.classList.toggle('open', open);
+    city.querySelector('.city-card').hidden = !open;
+    city.querySelector('button').setAttribute('aria-expanded', String(open));
+  }
+}
+for (const city of cities) {
+  city.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') openCity(city); });
+  city.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') openCity(null); });
+  city.addEventListener('focusin', () => openCity(city));
+  city.addEventListener('focusout', (event) => { if (event.relatedTarget && !city.contains(event.relatedTarget)) openCity(null); });
+  city.querySelector('button').addEventListener('click', () => openCity(city));
+}
+document.addEventListener('pointerdown', (event) => { if (!event.target.closest('.city')) openCity(null); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') openCity(null); });

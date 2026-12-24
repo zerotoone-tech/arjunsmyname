@@ -4,6 +4,7 @@
 // Empty-state copy comes from the <template> tags in index.html.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { WIDTH, HEIGHT, OUTLINE, MOUNTAIN, EASTERN, project } from './us-map.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -73,6 +74,49 @@ function videoCard(video) {
     : `<div class="video">${body}</div>`;
 }
 
+// Time zone label -> longitude its map label is centered on.
+const ZONES = { Pacific: ['PT', -120], Mountain: ['MT', -110], Central: ['CT', -96], Eastern: ['ET', -80] };
+
+function cityPin(city) {
+  if (!ZONES[city.timezone]) throw new Error(`cities.json: ${city.city} needs a timezone (${Object.keys(ZONES).join(', ')})`);
+  if (!Number.isFinite(city.lat) || !Number.isFinite(city.lng)) throw new Error(`cities.json: ${city.city} needs a numeric lat and lng`);
+  const [px, py] = project(city.lng, city.lat);
+  const x = (px / WIDTH) * 100;
+  const y = (py / HEIGHT) * 100;
+  if (x < 0 || x > 100 || y < 0 || y > 100) throw new Error(`cities.json: ${city.city} is off the mainland US map, check lat and lng`);
+  // Cards open toward the middle of the map so they never run off the screen.
+  const side = x < 35 ? ' card-right' : x > 65 ? ' card-left' : '';
+  const link = safeUrl(city.link);
+  return `<li class="city${city.home ? ' home' : ''}${side}${y < 45 ? ' card-below' : ''}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%">
+  <button type="button" aria-expanded="false"><span class="dot"></span><span class="city-name">${esc(city.city)}${city.home ? ' <small>home</small>' : ''}</span></button>
+  <div class="city-card" hidden>
+    <strong>${esc(city.city)}, ${esc(city.state)}</strong>
+    <span>${city.timezone} time${city.home ? ' · Home base' : ''}</span>
+    ${[city.venue, city.date].filter(Boolean).map((line) => `<span>${esc(line)}</span>`).join('')}${link ? `<a href="${link}" target="_blank" rel="noopener">See the clip</a>` : ''}
+  </div>
+</li>`;
+}
+
+function cityMap(cities) {
+  const zones = new Set(cities.map((c) => c.timezone)).size;
+  const count = (n, word, plural) => `${n} ${n === 1 ? word : plural}`;
+  const labels = Object.values(ZONES).map(([label, lng]) => `<text x="${project(lng, 49)[0].toFixed(0)}" y="24">${label}</text>`).join('');
+  return `<div class="map">
+<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true">
+<clipPath id="us"><path d="${OUTLINE}"/></clipPath>
+<path class="land" d="${OUTLINE}"/>
+<g class="zones" clip-path="url(#us)"><path d="${MOUNTAIN}"/><path d="${EASTERN}"/></g>
+<path class="coast" d="${OUTLINE}"/>
+<g class="zone-labels">${labels}</g>
+</svg>
+<ul class="cities">
+${cities.map(cityPin).join('\n')}
+</ul>
+</div>
+<p class="map-caption">${cities.map((c) => esc(c.city)).join(' · ')}</p>
+<p class="map-stats">${count(cities.length, 'city', 'cities')} · ${count(zones, 'time zone', 'time zones')} · 1 mic</p>`;
+}
+
 const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
 const today = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD, local time
 
@@ -81,11 +125,13 @@ const love = data('love')
   .filter((i) => i && i.quote)
   .sort((a, b) => (b.featured === true) - (a.featured === true) || byDate(b, a));
 const videos = data('videos');
+const cities = data('cities');
 
 const render = (items, card, empty) => (items.length ? items.map(card).join('\n') : emptyState(empty));
 fill('shows', render(shows, showCard, 'shows-empty'));
+fill('cities', cityMap(cities));
 fill('love', render(love, loveCard, 'love-empty'));
 fill('videos', render(videos, videoCard, 'videos-empty'));
 
 writeFileSync(fileURLToPath(new URL('index.html', root)), html);
-console.log(`Built index.html: ${shows.length} shows, ${love.length} comments, ${videos.length} videos`);
+console.log(`Built index.html: ${shows.length} shows, ${love.length} comments, ${videos.length} videos, ${cities.length} cities`);
